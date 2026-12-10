@@ -1,92 +1,89 @@
+
 import React from "react";
 import "./skills.css";
+
 import HTML from "../../assets/Html.png";
 import CSS from "../../assets/css3.svg";
 import Bootstrap from "../../assets/bootsrap.jpg";
 import Javascript from "../../assets/javascript.svg";
 import Reactjs from "../../assets/react.svg";
- import Nextjs from "../../assets/next.jpg";
- import Figma from "../../assets/figma.svg";
- import Claude from '../../assets/claude_logo.jpg'
-// import VisualStudio from "../../assets/visualstudio.jpg";
-const SkillsData = [
+import Nextjs from "../../assets/next.jpg";
+import Figma from "../../assets/figma.svg";
+import Claude from "../../assets/claude_logo.jpg";
+
+import Nodejs from "../../assets/Node.js.png";
+import Express from "../../assets/Express.js.png";
+import MongoDB from "../../assets/MongoDB.png";
+import Mongoose from "../../assets/Mongoose.png";
+import Tailwind from "../../assets/Tailwind CSS.png";
+import Git from "../../assets/Git.png";
+import GitHub from "../../assets/GitHub.png";
+import Postman from "../../assets/Postman.png";
+import VSCode from "../../assets/VS Code.png";
+
+const skillsData = [
   {
-    id: 1,
-    image: HTML,
-    title: "HTML",
-    disc: "Markup & structure",
+    category: "Frontend Development",
+    skills: [
+      { title: "HTML5", description: "Markup & structure", image: HTML },
+      { title: "CSS3", description: "Responsive design", image: CSS },
+      { title: "Bootstrap", description: "UI framework", image: Bootstrap },
+      { title: "JavaScript", description: "Logic & interactivity", image: Javascript },
+      { title: "React.js", description: "Frontend library", image: Reactjs },
+      { title: "Next.js", description: "React framework", image: Nextjs },
+      { title: "Tailwind CSS", description: "Utility-first styling", image: Tailwind },
+    ],
   },
   {
-    id: 2,
-    image: CSS,
-    title: "CSS",
-    disc: "Responsive design",
+    category: "Backend Development",
+    skills: [
+      { title: "Node.js", description: "Server-side JavaScript", image: Nodejs },
+      { title: "Express.js", description: "Backend framework", image: Express },
+      { title: "MongoDB", description: "NoSQL database", image: MongoDB },
+      { title: "Mongoose", description: "Database modeling", image: Mongoose },
+    ],
   },
   {
-    id: 3,
-    image: Bootstrap,
-    title: "Bootstrap",
-    disc: "UI framework",
-  },
-  {
-    id: 4,
-    image: Javascript,
-    title: "JavaScript",
-    disc: "Logic & interactivity",
-  },
-  {
-    id: 5,
-    image: Reactjs,
-    title: "Reactjs",
-    disc: "Frontend library",
-  },
-  {
-    id: 6,
-    image: Nextjs,
-    title: "Next.js",
-    disc: "Full-stack framework",
-  },
-  // {
-  //   id: 7,
-  //   image: VisualStudio,
-  //   title: "VS Code",
-  //   disc: "Code editor",
-  // },
-  {
-    id: 8,
-    image: Figma,
-    title: "Figma",
-    disc: "UI/UX design",
-  },
-  {
-    id: 9,
-    image: Claude,
-    title: "Claude AI",
-    disc: "AI-assisted development",
+    category: "Tools & Other Skills",
+    skills: [
+      { title: "Git", description: "Version control", image: Git },
+      { title: "GitHub", description: "Code hosting", image: GitHub },
+      { title: "Postman", description: "API testing", image: Postman },
+      { title: "VS Code", description: "Code editor", image: VSCode },
+      { title: "Figma", description: "UI/UX design", image: Figma },
+      { title: "Claude AI", description: "AI development assistant", image: Claude },
+    ],
   },
 ];
-
-
 
 function Skills() {
   return (
     <section className="skills" id="skills">
       <div className="top_section">
-        {/* <h5>What Skills I Have</h5> */}
-        <h2>My Experience</h2>
+        <h2>My Skills</h2>
+        <h5>Technologies I work with</h5>
       </div>
 
-      <div className="container container_skills">
-        {SkillsData.map(({id,  image, title, disc }) => (
-          <article key={id} className="card_skill">
-            <div className="icon">
-              <img src={image} alt="" />
+      <div className="container skills_container">
+        {skillsData.map((group) => (
+          <div className="skills_group" key={group.category}>
+            <h3>{group.category}</h3>
+
+            <div className="skills_grid">
+              {group.skills.map((skill) => (
+                <article className="card_skill" key={skill.title}>
+                  <div className="skill_icon">
+                    <img src={skill.image} alt={skill.title} />
+                  </div>
+
+                  <div className="skill_content">
+                    <h4>{skill.title}</h4>
+                    <p>{skill.description}</p>
+                  </div>
+                </article>
+              ))}
             </div>
-            <div className="content">
-              <h4>{title}</h4>
-              <p className="text_light">{disc}</p>
-            </div>
-          </article>
+          </div>
         ))}
       </div>
     </section>

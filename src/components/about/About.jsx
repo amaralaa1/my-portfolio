@@ -1,82 +1,58 @@
+
 import React from 'react'
 import './about.css'
 import IMageME from '../../assets/me-about.jpg'
-// import { FaAward } from "react-icons/fa";
-// import { FiUsers } from 'react-icons/fi';
-// import { VscFolderLibrary } from 'react-icons/vsc';
 
 function About() {
   return (
-    <section className='about' id='about'>
+    <section className="about" id="about">
       <div className="top_section">
         <h2>About Me</h2>
+        <h5>Get to know me</h5>
       </div>
 
       <div className="container about_container">
 
-        {/* Image */}
         <div className="about_me">
           <div className="about_me_image">
-            <img src={IMageME} alt='About me' />
+            <img src={IMageME} alt="About my work" />
           </div>
         </div>
 
-        {/* Content */}
         <div className="about_content">
-
-          {/* Cards */}
-          {/* <div className="about_cards">
-            <article className='about_card'>
-              <FaAward className='about_icon' />
-              <h5>Experience</h5>
-              <small>Front-End Development</small>
-            </article>
-
-            <article className='about_card'>
-              <FiUsers className='about_icon' />
-              <h5>Clients</h5>
-              <small>Projects & Practice</small>
-            </article>
-
-            <article className='about_card'>
-              <VscFolderLibrary className='about_icon' />
-              <h5>Projects</h5>
-              <small>Multiple Completed</small>
-            </article>
-          </div> */}
-
-          {/* Text */}
           <p>
-            I'm a Front-End Developer focused on building responsive, user-friendly web applications using HTML, CSS, JavaScript, React, Next.js, and Bootstrap.
+            I'm a Computer Science graduate and Full-Stack Developer
+            passionate about building modern, responsive, and user-friendly
+            web applications.
           </p>
 
           <p>
-            I enjoy turning ideas into interactive experiences and care about the details—performance, accessibility, and clean design.
+            On the frontend, I work with React.js, JavaScript, Next.js,
+            and modern CSS frameworks to create clean and interactive
+            user interfaces.
           </p>
 
           <p>
-            I'm always learning and improving my skills, and I'm currently looking for an opportunity where I can grow and work on real projects.
+            On the backend, I use Node.js, Express.js, and MongoDB
+            to build RESTful APIs, implement authentication, and
+            manage application data.
           </p>
 
-          <a href='#contact' className='btn btn-primary'>Let's Talk</a>
+          <p>
+            I enjoy learning new technologies, solving problems,
+            and turning ideas into complete web applications.
+            I'm currently looking for an opportunity to grow as a
+            Full-Stack Developer and contribute to real-world projects.
+          </p>
 
+          <a href="#contact" className="btn btn-primary">
+            Let's Talk
+          </a>
         </div>
+
       </div>
     </section>
   )
 }
 
 export default About
-
-
- 
-      
-
-     
-      
-
-
-
-
-
-

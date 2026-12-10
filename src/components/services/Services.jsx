@@ -1,74 +1,47 @@
-import React from 'react'
-import './services.css'
-import { MdDesignServices } from "react-icons/md";
-import { IoIosRocket } from "react-icons/io";
-import { FaCode } from "react-icons/fa";
+
+import React from "react";
+import "./services.css";
+
+import { FaReact, FaServer, FaCode } from "react-icons/fa";
 
 function Services() {
   return (
-    <section id='services'>
+    <section id="services">
       <div className="top_section">
         <h2>Services</h2>
+        <h5>Building modern web applications</h5>
       </div>
- <div className="container container_services">
-  <article className='card'>
-  <MdDesignServices className='icon'/>
-  <h3>Web Design</h3>
-  <p className='text-light'>
-    I create clean and modern UI designs that focus on usability, structure, and a good user experience across all devices.
-  </p>
-</article>
 
-<article className='card'>
-  <IoIosRocket className='icon'/>
-  <h3>Fast Performance</h3>
-  <p className='text-light'>
-    I build optimized and responsive web applications that load quickly and run smoothly on all devices and browsers.
-  </p>
-</article>
+      <div className="container container_services">
+        <article className="card">
+          <FaReact className="icon" />
+          <h3>Frontend Development</h3>
+          <p className="text-light">
+            I build modern, responsive, and interactive user interfaces
+            using React.js, JavaScript, and modern CSS frameworks.
+          </p>
+        </article>
 
-<article className='card'>
-  <FaCode className='icon'/>
-  <h3>Clean Code</h3>
-  <p className='text-light'>
-    I write clean, reusable, and maintainable code following best practices to make projects scalable and easy to improve.
-  </p>
-</article>
+        <article className="card">
+          <FaServer className="icon" />
+          <h3>Backend Development</h3>
+          <p className="text-light">
+            I develop RESTful APIs, handle authentication, and manage
+            databases using Node.js, Express.js, and MongoDB.
+          </p>
+        </article>
 
-
-
-
-
-
-
-
-
-  {/* <article className='card'>
-    < MdDesignServices  className='icon'/>
-    <h3>Web Design</h3>
-    <p className='text-light'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sed facilis nam architecto.</p>
-  </article>
-
-  <article className='card'>
-    < IoIosRocket  className='icon'/>
-    <h3>Fast Performance</h3>
-        <p className='text-light'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sed facilis nam architecto.</p>
-  </article>
-
-  <article className='card'>
-    < FaCode  className='icon'/>
-    <h3>Clean code</h3>
-        <p className='text-light'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sed facilis nam architecto.</p>
-  </article> */}
-
-
- </div>
-
+        <article className="card">
+          <FaCode className="icon" />
+          <h3>Full-Stack Applications</h3>
+          <p className="text-light">
+            I combine frontend and backend technologies to build
+            complete web applications with clean code and good performance.
+          </p>
+        </article>
+      </div>
     </section>
   );
- }
+}
 
-
-
-
-export default Services
+export default Services;

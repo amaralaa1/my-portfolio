@@ -1,27 +1,47 @@
-import React from 'react'
+
+import React, { useState } from 'react'
 import './nav.css'
 
-import { IoHomeOutline } from "react-icons/io5";
-import { LuUserRound } from "react-icons/lu";
-import { BiBook } from "react-icons/bi";
-import { RiServiceLine } from "react-icons/ri";
-import { BiMessageSquareDetail } from "react-icons/bi";
+import { IoHomeOutline } from "react-icons/io5"
+import { LuUserRound } from "react-icons/lu"
+import { BiBook } from "react-icons/bi"
+import { RiServiceLine } from "react-icons/ri"
+import { BiMessageSquareDetail } from "react-icons/bi"
+import { FaCode } from "react-icons/fa"
 
-import { useState } from 'react'
 function Nav() {
-    const [activeNav , setActiveNav] = useState("#")
+  const [activeNav, setActiveNav] = useState("#home")
+
+  const navItems = [
+    { id: "#home", label: "Home", icon: <IoHomeOutline /> },
+    { id: "#about", label: "About", icon: <LuUserRound /> },
+    { id: "#skills", label: "Skills", icon: <FaCode /> },
+    { id: "#services", label: "Services", icon: <RiServiceLine /> },
+    { id: "#projects", label: "Projects", icon: <BiBook /> },
+    { id: "#contact", label: "Contact", icon: <BiMessageSquareDetail /> },
+  ]
+
   return (
-   <section className='navbar'>
-    <nav >
-      <ul className='nav-link'>
-    <li> <a href='#home' className={activeNav == "#" ? "active" : ""} onClick={() => setActiveNav("#")}><IoHomeOutline/></a></li>
-     <li> <a href='#about' className={activeNav == "#about" ? "active" : ""}  onClick={() => setActiveNav("#about")}><LuUserRound/></a></li>
-      <li> <a href='#services' className={activeNav == "#services" ? "active" : ""} onClick={() => setActiveNav("#services")}><BiBook/></a></li>
-      <li>  <a href='#projects' className={activeNav == "#projects" ? "active" : ""}  onClick={() => setActiveNav("#projects")}><RiServiceLine/></a></li>
-        <li> <a href='#contact' className={activeNav == "#contact" ? "active" : ""}  onClick={() => setActiveNav("#contact")}><BiMessageSquareDetail/></a></li>
-</ul>
-</nav>
-</section>
+    <section className="navbar">
+      <nav>
+        <ul className="nav-link">
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <a
+                href={item.id}
+                className={activeNav === item.id ? "active" : ""}
+                onClick={() => setActiveNav(item.id)}
+                aria-label={item.label}
+                title={item.label}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
   )
 }
 
